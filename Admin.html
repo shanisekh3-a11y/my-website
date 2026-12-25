@@ -1,0 +1,47 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="margin:0;background:#000;color:#fff;font-family:sans-serif">
+<div style="max-width:480px;margin:auto;padding:20px">
+<h1 style="color:#ffcc00;text-align:center">AUREX ADMIN</h1>
+<p>Token bosao (sudhu tomar phone e thakbe)</p>
+<input id="tok" type="password" placeholder="github_pat_..." style="width:100%;padding:14px;border-radius:10px;border:0">
+<br><br>
+<input id="name" placeholder="Product naam, jemon: Blue Shirt" style="width:100%;padding:14px;border-radius:10px;border:0"><br><br>
+<input id="price" type="number" placeholder="Dam, jemon: 499" style="width:100%;padding:14px;border-radius:10px;border:0"><br><br>
+<input id="size" placeholder="Size, jemon: M, L, XL" style="width:100%;padding:14px;border-radius:10px;border:0"><br><br>
+<p>Product er photo nao</p>
+<input id="photo" type="file" accept="image/*" style="width:100%"><br><br>
+<button onclick="upload()" style="width:100%;padding:16px;background:#25d366;border:0;border-radius:12px;font-size:18px;font-weight:bold">Website e Upload Koro</button>
+<p id="msg"></p>
+</div>
+<script>
+const REPO="shanisekh3-a11y/my-website";
+tok.value=localStorage.getItem("aurex_token")||"";
+async function api(path,method,body){
+ let r=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{
+  method:method,
+  headers:{Authorization:"Bearer "+tok.value.trim(),Accept:"application/vnd.github+json"},
+  body:body?JSON.stringify(body):undefined});
+ return r;
+}
+function b64(file){return new Promise(res=>{let fr=new FileReader();fr.onload=()=>res(fr.result.split(",")[1]);fr.readAsDataURL(file)})}
+async function upload(){
+ try{
+  localStorage.setItem("aurex_token",tok.value.trim());
+  msg.textContent="Upload hocche, wait koro...";
+  let f=photo.files[0];
+  if(!f||!name.value||!price.value){msg.textContent="Naam, dam ar photo dao age";return}
+  let fname=Date.now()+"_"+f.name.replace(/\s/g,"_");
+  let r=await api(fname,"PUT",{message:"photo "+fname,content:await b64(f)});
+  if(!r.ok)throw "Photo upload hoyni, token check koro";
+  let list=[],sha=null;
+  let g=await api("products.json","GET");
+  if(g.ok){let j=await g.json();sha=j.sha;list=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))}
+  list.unshift({name:name.value,price:+price.value,size:size.value||"M, L, XL",photo:fname});
+  let body={message:"product "+name.value,content:btoa(unescape(encodeURIComponent(JSON.stringify(list,null,2))))};
+  if(sha)body.sha=sha;
+  let r2=await api("products.json","PUT",body);
+  if(!r2.ok)throw "Product save hoyni";
+  msg.textContent="✅ Hoye geche! 1 minute por website e dekhabe";
+ }catch(e){msg.textContent="❌ "+e}
+}
+</script></body>
