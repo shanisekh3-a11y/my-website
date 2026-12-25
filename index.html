@@ -4,23 +4,41 @@
 <h1 style="color:#ffcc00;letter-spacing:4px">✦ AUREX ✦</h1>
 <p style="color:#aaa">Shirt • Pant • Jeans</p>
 <div id="shop"></div>
+
+<div style="background:#fff;color:#000;margin:30px 0;padding:20px;border-radius:15px;text-align:left">
+<h2 style="text-align:center">📦 Upload Product</h2>
+<p>Product er nam</p>
+<input id="n" placeholder="Jemon: Blue Shirt" style="width:100%;padding:12px;box-sizing:border-box">
+<p>Dam (₹)</p>
+<input id="pr" type="number" placeholder="499" style="width:100%;padding:12px;box-sizing:border-box">
+<p>Size</p>
+<input id="s" placeholder="M, L, XL" style="width:100%;padding:12px;box-sizing:border-box">
+<p>Photo r nam (GitHub e upload korar por)</p>
+<input id="ph" placeholder="photo.jpg" style="width:100%;padding:12px;box-sizing:border-box">
+<button onclick="add()" style="width:100%;padding:15px;margin-top:20px;background:#ffcc00;border:0;border-radius:10px;font-size:17px"><b>+ Product Add Koro</b></button>
+<p id="out" style="word-break:break-all;background:#eee;padding:10px"></p>
+</div>
 <p style="color:#666">AUREX SHOP © 2026</p>
 </div>
 <script>
-// ===== SUDHU EI JAYGATA BODLABE =====
-const products = [
-{name:"White Shirt", price:449, size:"M, L, XL", photo:"IMG_20261214_201719.jpg"},
-{name:"Beige Pant", price:599, size:"28, 30, 32, 34", photo:"file_00000000c3208211907a5a19cba0031f.png"},
-{name:"Black Jeans", price:589, size:"28, 30, 32, 34", photo:"Screenshot_20261213_215936.jpg"},
+const products=[
+{name:"White Shirt",price:449,size:"M, L, XL",photo:"IMG_20261214_201719.jpg"},
+{name:"Beige Pant",price:599,size:"28, 30, 32, 34",photo:"file_00000000c3208211907a5a19cba0031f.png"},
+{name:"Black Jeans",price:589,size:"28, 30, 32, 34",photo:"Screenshot_20261213_215936.jpg"},
 ];
-// ===================================
-products.forEach(p=>{
+function show(p){
 document.getElementById("shop").innerHTML+=`
 <div style="background:#1e1e1e;margin:20px 0;padding:15px;border-radius:15px">
 <img src="${p.photo}" style="width:100%;border-radius:10px">
-<h2>${p.name}</h2>
-<p>Size: <b>${p.size}</b></p>
+<h2>${p.name}</h2><p>Size: <b>${p.size}</b></p>
 <p style="color:#ffcc00;font-size:22px">₹${p.price}</p>
 <a href="https://wa.me/919547589621?text=${encodeURIComponent(p.name+' order korte chai, Size:')}" style="background:#25d366;color:#fff;padding:12px 25px;border-radius:25px;text-decoration:none;display:inline-block">WhatsApp Order</a>
-</div>`});
+</div>`}
+products.forEach(show);
+function add(){
+let p={name:n.value,price:pr.value,size:s.value,photo:ph.value};
+show(p);
+out.innerText=`{name:"${p.name}",price:${p.price},size:"${p.size}",photo:"${p.photo}"},`;
+alert("Product add hoyeche! Niche code ta copy kore amake pathao");
+}
 </script></body>
