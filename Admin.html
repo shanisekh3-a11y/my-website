@@ -2,20 +2,28 @@
 <body style="margin:0;background:#000;color:#fff;font-family:sans-serif">
 <div style="max-width:480px;margin:auto;padding:20px">
 <h1 style="color:#ffcc00;text-align:center">AUREX ADMIN</h1>
-<p>Token bosao (sudhu tomar phone e thakbe)</p>
+<p>Token bosao</p>
 <input id="tok" type="password" placeholder="github_pat_..." style="width:100%;padding:14px;border-radius:10px;border:0"><br><br>
 <input id="pname" placeholder="Product naam" style="width:100%;padding:14px;border-radius:10px;border:0"><br><br>
 <input id="pprice" type="number" placeholder="Dam" style="width:100%;padding:14px;border-radius:10px;border:0"><br><br>
 <input id="psize" placeholder="Size, jemon: M, L, XL" style="width:100%;padding:14px;border-radius:10px;border:0"><br><br>
-<p>Product er photo nao</p>
-<input id="pphoto" type="file" accept="image/*" style="width:100%"><br><br>
-<button onclick="upload()" style="width:100%;padding:16px;background:#25d366;border:0;border-radius:12px;font-size:18px;font-weight:bold">Website e Upload Koro</button>
-<p id="msg"></p>
+<label for="pphoto" style="display:block;background:#222;border:2px dashed #ffcc00;padding:25px;border-radius:15px;text-align:center;font-size:18px">📸 Ekhane tap kore<br>Product er Photo Nao</label>
+<input id="pphoto" type="file" accept="image/*" style="display:none">
+<img id="preview" style="width:100%;border-radius:15px;margin-top:15px;display:none">
+<p id="pname2" style="color:#25d366;text-align:center"></p>
+<button id="btn" onclick="upload()" style="width:100%;padding:16px;background:#25d366;border:0;border-radius:12px;font-size:18px;font-weight:bold">Website e Upload Koro</button>
+<p id="msg" style="font-size:20px;text-align:center"></p>
 </div>
 <script>
 const REPO="shanisekh3-a11y/my-website";
 const $=id=>document.getElementById(id);
 $("tok").value=localStorage.getItem("aurex_token")||"";
+$("pphoto").onchange=()=>{
+ let f=$("pphoto").files[0]; if(!f)return;
+ $("preview").src=URL.createObjectURL(f);
+ $("preview").style.display="block";
+ $("pname2").textContent="✅ Photo neoa hoyeche: "+f.name;
+};
 async function api(path,method,body){
  return fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{
   method:method,
@@ -27,11 +35,13 @@ async function upload(){
  try{
   localStorage.setItem("aurex_token",$("tok").value.trim());
   let f=$("pphoto").files[0];
-  if(!f||!$("pname").value||!$("pprice").value){$("msg").textContent="Naam, dam ar photo dao age";return}
-  $("msg").textContent="Upload hocche, wait koro...";
+  if(!f||!$("pname").value||!$("pprice").value){$("msg").textContent="⚠️ Naam, dam ar photo dao age";return}
+  $("btn").disabled=true;$("btn").textContent="⏳ Upload hocche...";
+  $("msg").textContent="⏳ 1/2 Photo upload hocche, wait koro...";
   let fname=Date.now()+"_"+f.name.replace(/\s/g,"_");
   let r=await api(fname,"PUT",{message:"photo "+fname,content:await b64(f)});
   if(!r.ok)throw "Photo upload hoyni, token check koro";
+  $("msg").textContent="⏳ 2/2 Product save hocche...";
   let list=[],sha=null;
   let g=await api("products.json","GET");
   if(g.ok){let j=await g.json();sha=j.sha;list=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))}
@@ -41,6 +51,10 @@ async function upload(){
   let r2=await api("products.json","PUT",body);
   if(!r2.ok)throw "Product save hoyni";
   $("msg").textContent="✅ Hoye geche! 1 minute por website e dekhabe";
- }catch(e){$("msg").textContent="❌ "+e}
+  $("btn").textContent="✅ Upload Complete";
+ }catch(e){
+  $("msg").textContent="❌ "+e;
+  $("btn").disabled=false;$("btn").textContent="Abar Upload Koro";
+ }
 }
 </script></body>
