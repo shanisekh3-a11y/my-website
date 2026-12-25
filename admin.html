@@ -2,16 +2,15 @@
 <body style="margin:0;background:#f3f3f3;font-family:sans-serif">
 <div style="max-width:480px;margin:auto;padding:15px">
 <h2 style="text-align:center">🔐 AUREX Seller Panel</h2>
-<div id="login" style="background:#fff;padding:20px;border-radius:15px">
+<div id="loginBox" style="background:#fff;padding:20px;border-radius:15px">
 <p>Password dao</p>
 <input id="pass" type="password" style="width:100%;padding:13px;box-sizing:border-box">
-<button onclick="if(pass.value=='aurex123'){login.style.display='none';form.style.display='block'}else alert('Bhull password')" style="width:100%;padding:14px;margin-top:15px;background:#000;color:#ffcc00;border:0;border-radius:10px">Login</button>
+<button onclick="login()" style="width:100%;padding:14px;margin-top:15px;background:#000;color:#ffcc00;border:0;border-radius:10px">Login</button>
 </div>
-
-<div id="form" style="display:none;background:#fff;padding:20px;border-radius:15px">
+<div id="formBox" style="display:none;background:#fff;padding:20px;border-radius:15px">
 <h3>📦 Upload Product</h3>
 <p>1. Photo select koro</p>
-<input id="photo" type="file" accept="image/*" onchange="prev.src=URL.createObjectURL(this.files[0])">
+<input id="photo" type="file" accept="image/*">
 <img id="prev" style="width:100%;margin-top:10px;border-radius:10px">
 <p>2. Product er nam</p><input id="n" placeholder="Cotton White Shirt" style="width:100%;padding:12px;box-sizing:border-box">
 <p>3. Category</p>
@@ -30,10 +29,22 @@
 <p id="out" style="word-break:break-all;background:#eee;padding:10px"></p>
 </div></div>
 <script>
+function v(id){return document.getElementById(id).value}
+function login(){
+if(v('pass')=='aurex123'){
+document.getElementById('loginBox').style.display='none';
+document.getElementById('formBox').style.display='block';
+}else alert('Bhull password');
+}
+document.getElementById('photo').onchange=function(){
+document.getElementById('prev').src=URL.createObjectURL(this.files[0]);
+};
 function make(){
-let file=photo.files[0]?photo.files[0].name:"photo.jpg";
-let off=Math.round((mrp.value-pr.value)/mrp.value*100);
-out.innerText=`{name:"${n.value}",cat:"${cat.value}",fabric:"${fab.value}",color:"${col.value}",mrp:${mrp.value},price:${pr.value},off:${off},size:"${s.value}",stock:${stock.value},delivery:${del.value},cod:${cod.checked},des:"${des.value}",photo:"${file}"},`;
-alert(off+"% OFF! Niche code ta copy kore amake pathao, ar photo ta GitHub e upload koro");
+let f=document.getElementById('photo').files[0];
+let file=f?f.name:'photo.jpg';
+let off=Math.round((v('mrp')-v('pr'))/v('mrp')*100);
+document.getElementById('out').innerText=
+'{name:"'+v('n')+'",cat:"'+v('cat')+'",fabric:"'+v('fab')+'",color:"'+v('col')+'",mrp:'+v('mrp')+',price:'+v('pr')+',off:'+off+',size:"'+v('s')+'",stock:'+v('stock')+',delivery:'+v('del')+',cod:'+document.getElementById('cod').checked+',des:"'+v('des')+'",photo:"'+file+'"},';
+alert(off+'% OFF! Niche code ta copy kore amake pathao');
 }
 </script></body>
