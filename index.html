@@ -1,29 +1,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<body style="margin:0;background:#000;color:#fff;font-family:sans-serif;text-align:center">
-<div style="max-width:480px;margin:auto;padding:20px">
-<h1 style="color:#ffcc00;letter-spacing:4px">✦ AUREX ✦</h1>
+<body style="margin:0;background:#000;color:#fff;font-family:Arial">
+<div style="max-width:480px;margin:auto;padding:20px;text-align:center">
+<h1 style="color:#ffcc00;letter-spacing:4px">AUREX</h1>
 <p style="color:#aaa">Shirt • Pant • Jeans</p>
 <div id="shop"></div>
 <p style="color:#666">AUREX SHOP © 2026</p>
 </div>
 <script>
-const oldProducts=[
-{name:"White Shirt",price:599,size:"M, L, XL",photo:"IMG_20261214_201719.jpg"},
-{name:"Beige Pant",price:599,size:"28, 30, 32, 34",photo:"file_00000000c3208211907a5a19cba0031f.png"},
-{name:"Black Jeans",price:589,size:"28, 30, 32, 34",photo:"Screenshot_20261213_215936.jpg"}
-];
 function show(list){
- shop.innerHTML="";
- list.forEach(p=>{
-  shop.innerHTML+=`
-  <div style="background:#1e1e1e;margin:20px 0;padding:15px;border-radius:15px;text-align:left">
-  <img src="${p.photo}" style="width:100%;border-radius:10px">
-  <h2>${p.name}</h2>
-  <p>Size: <b>${p.size}</b></p>
-  <p style="color:#ffcc00;font-size:22px"><b>₹${p.price}</b></p>
-  <a href="https://wa.me/919547589621?text=${encodeURIComponent(p.name+' order korte chai, Size:')}" style="background:#25d366;color:#fff;padding:12px 25px;border-radius:25px;text-decoration:none;display:inline-block">WhatsApp Order</a>
-  </div>`});
+shop.innerHTML="";
+list.forEach(p=>{
+shop.innerHTML+=`
+<div style="background:#1e1e1e;margin:20px 0;padding:15px;border-radius:15px;text-align:left">
+<img src="${p.photo}" style="width:100%;border-radius:10px">
+<h2>${p.name}</h2>
+<p style="color:#ffcc00">⭐ ${p.rating||"4.5"}</p>
+<p>Size: <b>${p.size}</b></p>
+<p style="color:#ffcc00;font-size:22px">₹${p.price}</p>
+<a href="https://wa.me/919547589621?text=${encodeURIComponent('Ami '+p.name+' kinte chai ₹'+p.price)}" style="display:block;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none">WhatsApp e Order Koro</a>
+</div>`});
 }
-show(oldProducts);
-fetch("products.json?t="+Date.now()).then(r=>r.ok?r.json():[]).then(newP=>show([...newP,...oldProducts])).catch(()=>{});
-</script></body>
+fetch("products.json?t="+Date.now()).then(r=>r.json()).then(show);
+</script>
