@@ -1,0 +1,39 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="margin:0;background:#f3f3f3;font-family:sans-serif">
+<div style="max-width:480px;margin:auto;padding:15px">
+<h2 style="text-align:center">🔐 AUREX Seller Panel</h2>
+<div id="login" style="background:#fff;padding:20px;border-radius:15px">
+<p>Password dao</p>
+<input id="pass" type="password" style="width:100%;padding:13px;box-sizing:border-box">
+<button onclick="if(pass.value=='aurex123'){login.style.display='none';form.style.display='block'}else alert('Bhull password')" style="width:100%;padding:14px;margin-top:15px;background:#000;color:#ffcc00;border:0;border-radius:10px">Login</button>
+</div>
+
+<div id="form" style="display:none;background:#fff;padding:20px;border-radius:15px">
+<h3>📦 Upload Product</h3>
+<p>1. Photo select koro</p>
+<input id="photo" type="file" accept="image/*" onchange="prev.src=URL.createObjectURL(this.files[0])">
+<img id="prev" style="width:100%;margin-top:10px;border-radius:10px">
+<p>2. Product er nam</p><input id="n" placeholder="Cotton White Shirt" style="width:100%;padding:12px;box-sizing:border-box">
+<p>3. Category</p>
+<select id="cat" style="width:100%;padding:12px"><option>Shirt</option><option>Pant</option><option>Jeans</option><option>T-Shirt</option><option>Kurta</option></select>
+<p>4. Fabric</p>
+<select id="fab" style="width:100%;padding:12px"><option>Cotton</option><option>Denim</option><option>Polyester</option><option>Linen</option><option>Rayon</option></select>
+<p>5. Color</p><input id="col" placeholder="White / Black / Blue" style="width:100%;padding:12px;box-sizing:border-box">
+<p>6. MRP ₹ (ager dam)</p><input id="mrp" type="number" placeholder="999" style="width:100%;padding:12px;box-sizing:border-box">
+<p>7. Selling Price ₹</p><input id="pr" type="number" placeholder="449" style="width:100%;padding:12px;box-sizing:border-box">
+<p>8. Size</p><input id="s" placeholder="M, L, XL" style="width:100%;padding:12px;box-sizing:border-box">
+<p>9. Stock koyta ache</p><input id="stock" type="number" placeholder="20" style="width:100%;padding:12px;box-sizing:border-box">
+<p>10. Delivery charge ₹</p><input id="del" type="number" value="0" style="width:100%;padding:12px;box-sizing:border-box">
+<p><label><input id="cod" type="checkbox" checked> Cash on Delivery (COD) ache</label></p>
+<p>11. Description</p><textarea id="des" placeholder="Soft cotton, daily porar jonno best" style="width:100%;padding:12px;box-sizing:border-box"></textarea>
+<button onclick="make()" style="width:100%;padding:15px;margin-top:15px;background:#ffcc00;border:0;border-radius:10px;font-size:16px"><b>✅ Product Ready Koro</b></button>
+<p id="out" style="word-break:break-all;background:#eee;padding:10px"></p>
+</div></div>
+<script>
+function make(){
+let file=photo.files[0]?photo.files[0].name:"photo.jpg";
+let off=Math.round((mrp.value-pr.value)/mrp.value*100);
+out.innerText=`{name:"${n.value}",cat:"${cat.value}",fabric:"${fab.value}",color:"${col.value}",mrp:${mrp.value},price:${pr.value},off:${off},size:"${s.value}",stock:${stock.value},delivery:${del.value},cod:${cod.checked},des:"${des.value}",photo:"${file}"},`;
+alert(off+"% OFF! Niche code ta copy kore amake pathao, ar photo ta GitHub e upload koro");
+}
+</script></body>
