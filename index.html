@@ -3,30 +3,24 @@
 <div style="max-width:480px;margin:auto;padding:20px">
 <h1 style="color:#ffcc00;letter-spacing:4px">✦ AUREX ✦</h1>
 <p style="color:#aaa">Shirt • Pant • Jeans</p>
-
-<div style="background:#1e1e1e;margin:20px 0;padding:15px;border-radius:15px">
-<img src="IMG_20261214_201719.jpg" style="width:100%;border-radius:10px">
-<h2>White Shirt</h2>
-<p>Size: <b>M &nbsp; L &nbsp; XL</b></p>
-<p style="color:#ffcc00;font-size:22px">₹449</p>
-<a href="https://wa.me/919547589621?text=White%20Shirt%20order%20korte%20chai%2C%20Size%3A" style="background:#25d366;color:#fff;padding:12px 25px;border-radius:25px;text-decoration:none;display:inline-block">WhatsApp Order</a>
-</div>
-
-<div style="background:#1e1e1e;margin:20px 0;padding:15px;border-radius:15px">
-<img src="file_00000000c3208211907a5a19cba0031f.png" style="width:100%;border-radius:10px">
-<h2>Beige Pant</h2>
-<p>Size: <b>28 &nbsp; 30 &nbsp; 32 &nbsp; 34</b></p>
-<p style="color:#ffcc00;font-size:22px">₹599</p>
-<a href="https://wa.me/919547589621?text=Beige%20Pant%20order%20korte%20chai%2C%20Size%3A" style="background:#25d366;color:#fff;padding:12px 25px;border-radius:25px;text-decoration:none;display:inline-block">WhatsApp Order</a>
-</div>
-
-<div style="background:#1e1e1e;margin:20px 0;padding:15px;border-radius:15px">
-<img src="Screenshot_20261213_215936.jpg" style="width:100%;border-radius:10px">
-<h2>Black Jeans</h2>
-<p>Size: <b>28 &nbsp; 30 &nbsp; 32 &nbsp; 34</b></p>
-<p style="color:#ffcc00;font-size:22px">₹589</p>
-<a href="https://wa.me/919547589621?text=Black%20Jeans%20order%20korte%20chai%2C%20Size%3A" style="background:#25d366;color:#fff;padding:12px 25px;border-radius:25px;text-decoration:none;display:inline-block">WhatsApp Order</a>
-</div>
-
+<div id="shop"></div>
 <p style="color:#666">AUREX SHOP © 2026</p>
-</div></body>
+</div>
+<script>
+// ===== SUDHU EI JAYGATA BODLABE =====
+const products = [
+{name:"White Shirt", price:449, size:"M, L, XL", photo:"IMG_20261214_201719.jpg"},
+{name:"Beige Pant", price:599, size:"28, 30, 32, 34", photo:"file_00000000c3208211907a5a19cba0031f.png"},
+{name:"Black Jeans", price:589, size:"28, 30, 32, 34", photo:"Screenshot_20261213_215936.jpg"},
+];
+// ===================================
+products.forEach(p=>{
+document.getElementById("shop").innerHTML+=`
+<div style="background:#1e1e1e;margin:20px 0;padding:15px;border-radius:15px">
+<img src="${p.photo}" style="width:100%;border-radius:10px">
+<h2>${p.name}</h2>
+<p>Size: <b>${p.size}</b></p>
+<p style="color:#ffcc00;font-size:22px">₹${p.price}</p>
+<a href="https://wa.me/919547589621?text=${encodeURIComponent(p.name+' order korte chai, Size:')}" style="background:#25d366;color:#fff;padding:12px 25px;border-radius:25px;text-decoration:none;display:inline-block">WhatsApp Order</a>
+</div>`});
+</script></body>
