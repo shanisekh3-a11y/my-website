@@ -9,22 +9,22 @@
 </div>
 <div id="formBox" style="display:none;background:#fff;padding:20px;border-radius:15px">
 <h3>📦 Upload Product</h3>
-<p>1. Photo select koro</p>
-<input id="photo" type="file" accept="image/*"multiple>
-<img id="prev" style="width:100%;margin-top:10px;border-radius:10px">
+<p>1. Photo select koro (3-4 ta ekbare)</p>
+<input id="photo" type="file" accept="image/*" multiple>
+<div id="prev" style="display:flex;gap:8px;overflow-x:auto;margin-top:10px"></div>
 <p>2. Product er nam</p><input id="n" placeholder="Cotton White Shirt" style="width:100%;padding:12px;box-sizing:border-box">
 <p>3. Category</p>
 <select id="cat" style="width:100%;padding:12px"><option>Shirt</option><option>Pant</option><option>Jeans</option><option>T-Shirt</option><option>Kurta</option></select>
 <p>4. Fabric</p>
 <select id="fab" style="width:100%;padding:12px"><option>Cotton</option><option>Denim</option><option>Polyester</option><option>Linen</option><option>Rayon</option></select>
 <p>5. Color</p><input id="col" placeholder="White / Black / Blue" style="width:100%;padding:12px;box-sizing:border-box">
-<p>6. MRP ₹ (ager dam)</p><input id="mrp" type="number" placeholder="999" style="width:100%;padding:12px;box-sizing:border-box">
-<p>7. Selling Price ₹</p><input id="pr" type="number" placeholder="449" style="width:100%;padding:12px;box-sizing:border-box">
+<p>6. MRP ₹</p><input id="mrp" type="number" placeholder="799" style="width:100%;padding:12px;box-sizing:border-box">
+<p>7. Selling Price ₹</p><input id="pr" type="number" placeholder="599" style="width:100%;padding:12px;box-sizing:border-box">
 <p>8. Size</p><input id="s" placeholder="M, L, XL" style="width:100%;padding:12px;box-sizing:border-box">
-<p>9. Stock koyta ache</p><input id="stock" type="number" placeholder="20" style="width:100%;padding:12px;box-sizing:border-box">
+<p>9. Stock</p><input id="stock" type="number" placeholder="5" style="width:100%;padding:12px;box-sizing:border-box">
 <p>10. Delivery charge ₹</p><input id="del" type="number" value="0" style="width:100%;padding:12px;box-sizing:border-box">
-<p><label><input id="cod" type="checkbox" checked> Cash on Delivery (COD) ache</label></p>
-<p>11. Description</p><textarea id="des" placeholder="Soft cotton, daily porar jonno best" style="width:100%;padding:12px;box-sizing:border-box"></textarea>
+<p><label><input id="cod" type="checkbox" checked> Cash on Delivery (COD)</label></p>
+<p>11. Description</p><textarea id="des" placeholder="Soft cotton" style="width:100%;padding:12px;box-sizing:border-box"></textarea>
 <button onclick="make()" style="width:100%;padding:15px;margin-top:15px;background:#ffcc00;border:0;border-radius:10px;font-size:16px"><b>✅ Product Ready Koro</b></button>
 <p id="out" style="word-break:break-all;background:#eee;padding:10px"></p>
 </div></div>
@@ -37,14 +37,17 @@ document.getElementById('formBox').style.display='block';
 }else alert('Bhull password');
 }
 document.getElementById('photo').onchange=function(){
-document.getElementById('prev').src=URL.createObjectURL(this.files[0]);
+let box=document.getElementById('prev');box.innerHTML='';
+[...this.files].forEach(f=>{
+box.innerHTML+='<img src="'+URL.createObjectURL(f)+'" style="width:110px;height:140px;object-fit:cover;border-radius:10px">';
+});
+alert(this.files.length+' ta photo select hoyeche 📸');
 };
 function make(){
-let f=document.getElementById('photo').files[0];
-let file=f?f.name:'photo.jpg';
+let file=[...document.getElementById('photo').files].map(f=>'"'+f.name+'"').join(',');
 let off=Math.round((v('mrp')-v('pr'))/v('mrp')*100);
 document.getElementById('out').innerText=
-'{name:"'+v('n')+'",cat:"'+v('cat')+'",fabric:"'+v('fab')+'",color:"'+v('col')+'",mrp:'+v('mrp')+',price:'+v('pr')+',off:'+off+',size:"'+v('s')+'",stock:'+v('stock')+',delivery:'+v('del')+',cod:'+document.getElementById('cod').checked+',des:"'+v('des')+'",photo:"'+file+'"},';
-alert(off+'% OFF! Niche code ta copy kore amake pathao');
+'{name:"'+v('n')+'",cat:"'+v('cat')+'",fabric:"'+v('fab')+'",color:"'+v('col')+'",mrp:'+v('mrp')+',price:'+v('pr')+',off:'+off+',size:"'+v('s')+'",stock:'+v('stock')+',delivery:'+v('del')+',cod:'+document.getElementById('cod').checked+',des:"'+v('des')+'",photos:['+file+']},';
+alert('Code ready! Niche theke copy kore amake pathao');
 }
 </script></body>
